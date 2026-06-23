@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<xex>
+  <format>
+    <compressed/>
+  </format>
+  <!--sysdll/-->
+  <!--baseaddr addr = "0x90DC0000"/-->
+  <baseaddr addr = "0x8A000000"/>
+</xex>
