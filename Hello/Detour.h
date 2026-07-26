@@ -167,8 +167,8 @@ public:
 	//Will hook the address specified
 	virtual BOOL SetupDetour(DWORD Address, PVOID Destination)
 	{
-		if (!MmIsAddressValid((PVOID)Address))
-			return FALSE;
+		//if (!MmIsAddressValid((PVOID)Address))
+		//	return FALSE;
 
 		if (DetourAsmSection.Synchronization.RawEvent[0] == 0)
 			InitializeCriticalSection(&DetourAsmSection);
@@ -206,7 +206,7 @@ public:
 
 	virtual void TakeDownDetour()
 	{
-		if (Addr && MmIsAddressValid((PVOID)Addr))
+		if (Addr)
 			memcpy((PVOID)Addr, OriginalAsm, 0x10);
 
 		// reset the values

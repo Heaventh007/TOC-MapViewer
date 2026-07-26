@@ -1,7 +1,8 @@
 #include "stdafx.h"
 #include "Detour.h"
 
-BYTE DetourAsm[0x500] = { 0 };
+#pragma section(".text", read, execute)
+__declspec(allocate(".text")) BYTE DetourAsm[0x500] = { 0 };
 DWORD DetourAsmIndex;
 CRITICAL_SECTION DetourAsmSection;
 

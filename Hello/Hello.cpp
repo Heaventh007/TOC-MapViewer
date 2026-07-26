@@ -247,23 +247,22 @@ VOID OnAttachProcess() {
 	DWORD CurrentTitle = XamGetCurrentTitleId();
 	if (CurrentTitle == 0x415608C3) {
 		DbgPrint("MapViewer: Attempting to inject...\n");
-		if (MmIsAddressValid((void*)0x82000000)) {
 
-			if (*(DWORD*)0x82000BF4 == 0x713D6453) {
-				DbgPrint("MapViewer: Setting up detours...\n");
-				Renderer_Detour.SetupDetour(0x821BCD28, Renderer_Hook);
+		if (*(DWORD*)0x82000BF4 == 0x713D6453) {
+			DbgPrint("MapViewer: Setting up detours...\n");
+			Renderer_Detour.SetupDetour(0x821BCD28, Renderer_Hook);
 
-				DbgPrint("MapViewer: Patching DLC ownership.\n");
-				*(DWORD*)0x82412974 = 0x60000000;
-				*(DWORD*)0x82412950 = 0x3860FFFF;
+			DbgPrint("MapViewer: Patching DLC ownership.\n");
+			*(DWORD*)0x82412974 = 0x60000000;
+			*(DWORD*)0x82412950 = 0x3860FFFF;
 
-				*(QWORD*)0x8228E3C0 = 0x386000004E800020;
-				*(QWORD*)0x82287358 = 0x386000004E800020;
-			}
-			else {
-				DbgPrint("MapViewer: Incorrect game version!\n");
-			}
+			*(QWORD*)0x8228E3C0 = 0x386000004E800020;
+			*(QWORD*)0x82287358 = 0x386000004E800020;
 		}
+		else {
+			DbgPrint("MapViewer: Incorrect game version!\n");
+		}
+		
 	}
 
 	//HANDLE ThreadHandle;
