@@ -31,7 +31,7 @@ public:
 	}
 };
 
-MapData MapArray[12] = {
+MapData MapArray[14] = {
 	// WAW Maps
 	MapData("Nacht der Untoten", "zm_prototype"),
 	MapData("Shi No Numa", "zm_sumpf"),
@@ -49,6 +49,10 @@ MapData MapArray[12] = {
 
 	MapData("Old Mob Of The Dead", "zm_alcatraz"),
 	MapData("Origins", "zm_tomb"),
+
+	// Added by Baked Mike
+	MapData("Meat Town location", "town"),
+	MapData("Meat Tunnel location", "tunnel"),
 };
 
 char* va_cb(char* Buffer, char* Format, ...) {
@@ -77,7 +81,22 @@ VOID LaunchSelectedMap() {
 		XNotifyQueueUI(XNOTIFYQUEUEUI_TYPE::XNOTIFYUI_TYPE_AVOID_REVIEW, 0, NULL, L"You must be in the transit lobby!", NULL);
 		return;
 	}
+	
+	// Added by Baked Mike
+	if (!strcmp(MapArray[CurrentMapSelected - 1].szInternalName, "town") || !strcmp(MapArray[CurrentMapSelected - 1].szInternalName, "tunnel")) {
 
+		static char shitBruvvMeat[1024];
+		SecureZeroMemory(shitBruvvMeat, 1024);
+
+		va_cb(shitBruvvMeat, "g_gametype zmeat; ui_gametype zmeat; ui_zm_gamemodegroup zencounter; ui_zm_mapstartlocation %s; map zm_transit_tm;\n",
+			MapArray[CurrentMapSelected - 1].szInternalName);
+
+		((void(*)(...))0x824015E0)(0, shitBruvvMeat);
+
+		XNotifyQueueUI(XNOTIFYQUEUEUI_TYPE::XNOTIFYUI_TYPE_PREFERRED_REVIEW, 0, NULL, L"Map set, click 'Start Match' to play!", NULL);
+		return;
+	}
+	
 	if (!strcmp(MapArray[CurrentMapSelected - 1].szName, "Buried")) 
 		return ((void(*)(...))0x824015E0)(0, "map zm_buried");
 
